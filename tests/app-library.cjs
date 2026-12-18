@@ -1,0 +1,82 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const src=pathToFileURL(path.resolve(__dirname,'../ui/index.html')).href;
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
+ try{
+ const p=await browser.newPage({viewport:{width:1220,height:720}});
+ p.setDefaultTimeout(4200);
+ const errors=[], requests=[];
+ p.on('pageerror',err=>errors.push(String(err)));
+ p.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});
+ const unknown='org.example.moonRadio';
+ const extras=Array.from({length:81},(_,i)=>'org.example.station'+i);
+ const visible=['ar.tvplayer.tv','com.aetn.history.watch','com.aetn.lifetime.watch','com.alexa.alexasongquizwrapper','com.amazon.avod','com.amazon.firebat','com.amazon.firetv.youtube'];
+ await p.addInitScript(({unknown,extras,visible})=>{
+   window.calls=[];
+   window.__TAURI__={core:{invoke:async(name,{room,op,arg})=>{
+     if(name!=='remote')throw Error('Unexpected function');
+     window.calls.push([room,op,arg]);
+     if(op==='startup')return [{ip:'192.168.50.20',bound:false},{ip:'192.168.50.21',bound:false}];
+     if(op==='inspect')return {kind:'Serial',model:'AFTTEST',id:'Demo'+room,ticket:'123',known:false};
+     if(op==='approve')return {apps:room?[unknown,'com.netflix.ninja']:[...visible,unknown,...extras],tiles:Array(6).fill(''),homes:[false,true]};
+     if(op==='launch'||op==='ping')return true;
+     throw Error('Unexpected remote command');
+   }}};
+ },{unknown,extras,visible});
+ const click=s=>p.locator(s).click(), press=k=>p.keyboard.press(k), app=pkg=>'#packages [data-pkg="'+pkg+'"]';
+ const ready=()=>p.waitForFunction(()=>typeof busy==='boolean'&&!busy);
+ const log=()=>p.evaluate(()=>window.calls);
+ const connect=async()=>{await ready();await click('#connect');await click('#verified');await click('#check');await ready();await click('#match');await click('#approve');await ready();await click('#all')};
+ const decoded=async sel=>p.evaluate(async sel=>{
+  const list=[...document.querySelectorAll(sel)];
+  await Promise.all(list.map(i=>i.decode()));
+  return list.filter(i=>i.naturalWidth>0&&i.naturalHeight>0).length
+ },sel);
+ await p.goto(src);await connect();
+ const before=await log();
+ assert.equal(await p.locator('#packages button').count(),89);
+ assert.equal(await decoded('#packages img'),7);
+ for(const id of visible)assert.equal(await p.locator(app(id)+' img').count(),1);
+ await p.fill('#filter','firebat');
+ assert.equal(await p.locator('#packages button').count(),1);
+ assert.match(await p.innerText(app('com.amazon.firebat')),/Prime Video/);
+ await p.fill('#filter','not-found-xyz');await click('.libempty button');
+ await click('#missing');
+ assert.deepEqual((await p.inputValue('#missingIDs')).split('\n'),[unknown,...extras].sort());
+ await p.evaluate(()=>{document.execCommand=(op)=>{window.clip=[op,document.activeElement.value];return true}});
+ await click('#copyOnly');assert.deepEqual(await p.evaluate(()=>window.clip),['copy',[unknown,...extras].sort().join('\n')]);
+ await click('#returnApps');
+ await p.fill('#filter','moon');await click('#editApps');await click(app(unknown));
+ assert.equal(await decoded('#artOptions img'),192);
+ await p.fill('#artSearch','TiviMate');await press('ArrowDown');await press('Enter');
+ assert.equal(await p.innerText('#selection'),'TiviMate');
+ await p.fill('#displayName','Moon FM');await click('#saveIcon');await click('#editApps');
+ assert.equal(await p.innerText(app(unknown)),'Moon FM');
+ assert.equal(await p.locator(app(unknown)+' img').count(),1);
+ assert.deepEqual(await log(),before);
+ await click(app(unknown));await ready();
+ assert.deepEqual((await log()).at(-1),[0,'launch',unknown]);
+ await p.reload();await ready();await click('#r1');await connect();
+ assert.equal(await p.locator('#packages button').count(),2);
+ assert.equal(await p.innerText(app(unknown)),'Moon FM');
+ assert.equal(await p.locator('#missing').count(),0);
+ const second=await log();
+ await click('#editApps');await click(app(unknown));
+ const data=await p.evaluate(()=>artCatalog.tivi.src);
+ await p.setInputFiles('#imageFile',{name:'art.'+data.split('/')[1].split(';')[0],mimeType:data.split(':')[1].split(';')[0],buffer:Buffer.from(data.split(',')[1],'base64')});
+ await p.waitForFunction(()=>document.getElementById('selection').textContent==='Custom artwork');
+ await click('#saveIcon');await click(app(unknown));
+ assert.equal(await p.innerText('#selection'),'Custom artwork');
+ await click('#defaults');await click('#saveIcon');await click('#editApps');
+ assert.equal(await p.locator(app(unknown)+' em').count(),1);
+ assert.match(await p.innerText('#missing'),/\(1\)/);
+ assert.deepEqual(await log(),second);
+ await p.fill('#filter','moon');await press('ArrowDown');await press('Enter');await ready();
+ assert.deepEqual((await log()).at(-1),[1,'launch',unknown]);
+ assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
+ console.log('PASS  192 offline icons, 89 apps, package search, unmatched clipboard, edit isolation, uploads, persistence, reset and per-room launching');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

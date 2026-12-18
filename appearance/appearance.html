@@ -1,0 +1,62 @@
+<dialog id="appearance" aria-labelledby="apHeading">
+ <div class="apHead">
+  <div class="apTitle"><h2 id="apHeading">Appearance</h2><button id="apClose" class="square" aria-label="Cancel and close" data-ico="x"></button></div>
+  <div id="apPages" role="group" aria-label="Appearance settings">
+   <button id="apShowColors" data-ico="palette" aria-controls="apColors" aria-pressed="true">Colors</button>
+   <button id="apShowRooms" data-ico="tv" aria-controls="apNames" aria-pressed="false">Room names</button>
+  </div>
+  <div id="apTabs" class="apSwitch" role="group" aria-label="Theme collection">
+   <button data-library="solid">Solid</button><button data-library="matte">Matte</button><button data-library="gradient">Gradient</button><button data-library="custom" data-ico="tune">Custom</button>
+  </div>
+ </div>
+ <section id="apScroll">
+  <div id="apColors">
+  <section id="apPresets">
+   <div class="apLine apCurrent"><div><span id="apDot"></span><b id="apCurrentName"></b></div><button id="apTweak" data-ico="pencil">Customize</button></div>
+   <div id="apGrid" role="group" aria-label="Preset themes"></div>
+  </section>
+  <section id="apEditor" hidden>
+   <div class="apLine apOptions"><b>Finish</b>
+    <div class="apSwitch" id="apFinish" role="group" aria-label="Custom finish"><button data-finish="solid">Solid</button><button data-finish="matte">Matte</button><button data-finish="gradient">Gradient</button></div>
+   </div>
+   <div id="apBlend" aria-hidden="true"></div>
+   <div class="apLine apActions"><b id="apColorsTitle">Gradient colors</b><div id="apGradientTools">
+    <button id="apThird" title="Add or remove middle color"></button>
+    <button class="square" id="apFlip" data-ico="flip" title="Reverse gradient" aria-label="Reverse gradient"></button>
+   </div></div>
+   <div id="apStops" role="group" aria-label="Select a color to edit"></div>
+   <div class="apLine" id="apAngleRow"><label for="apAngle">Angle</label><input id="apAngle" type="range" min="0" max="360" step="1"><output id="apDegrees" for="apAngle"></output></div>
+   <div class="apLine apColorHead"><b id="apEditing">Start color</b><div class="apInput"><input type="color" id="apNative" aria-label="Open system color picker" title="System color picker"><input type="text" autocomplete="off" id="apHex" spellcheck="false" aria-label="Hexadecimal color" maxlength="7" placeholder="#RRGGBB"></div></div>
+   <div id="apPlane" role="group" aria-label="Saturation and brightness" tabindex="0" aria-describedby="apColorHelp"><span id="apCursor"></span></div>
+   <input type="range" id="apHue" aria-label="Hue" min="0" max="359" step="1">
+   <div class="apLine apValues"><span id="apValues" aria-live="off"></span><button id="apUndo" data-ico="undo">Start over</button></div>
+   <span id="apColorHelp" class="apSR">Left and right adjust saturation. Up and down adjust brightness. Hold Shift for larger steps. You can also type a hex value.</span>
+  </section>
+  </div>
+  <section id="apNames" hidden>
+   <p class="namesIntro">Choose a short tab name and a title for the top of each room’s screen. These labels only change on this PC.</p>
+   <section class="nameCard" aria-labelledby="apSlot0">
+    <div class="nameHeading"><strong id="apSlot0" data-ico="bed">TV 1</strong><small id="apSelected0" hidden>Selected</small><span class="tvAddress" id="apAddress0"></span></div>
+    <label for="tabName0">Tab name<small aria-hidden="true" id="tabName0Count"></small></label>
+    <input id="tabName0" dir="auto" maxlength="20" autocomplete="off" spellcheck="false" required aria-describedby="apWarning">
+    <label for="displayName0">Display name<small aria-hidden="true" id="displayName0Count"></small></label>
+    <input id="displayName0" dir="auto" maxlength="48" autocomplete="off" spellcheck="false" required aria-describedby="apWarning">
+   </section>
+   <section class="nameCard" aria-labelledby="apSlot1">
+    <div class="nameHeading"><strong id="apSlot1" data-ico="sofa">TV 2</strong><small id="apSelected1" hidden>Selected</small><span class="tvAddress" id="apAddress1"></span></div>
+    <label for="tabName1">Tab name<small aria-hidden="true" id="tabName1Count"></small></label>
+    <input id="tabName1" dir="auto" maxlength="20" autocomplete="off" spellcheck="false" required aria-describedby="apWarning">
+    <label for="displayName1">Display name<small aria-hidden="true" id="displayName1Count"></small></label>
+    <input id="displayName1" dir="auto" maxlength="48" autocomplete="off" spellcheck="false" required aria-describedby="apWarning">
+   </section>
+  </section>
+ </section>
+ <div class="apBottom">
+  <div id="apWarning" role="alert" hidden></div>
+  <div class="apLine apFooter">
+   <button id="apReset" data-ico="undo" title="Preview the original Howell Violet theme"><span id="apResetLabel">Reset</span></button>
+   <button class="lite" id="apCancel">Cancel</button>
+   <button class="primary" id="apApply">Apply changes</button>
+  </div>
+ </div>
+</dialog>
