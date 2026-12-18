@@ -1,0 +1,265 @@
+{
+  "com.amazon.ftv.profilepicker": {
+    "art": "profiles",
+    "name": "Fire TV Profiles",
+    "search": "Profile Picker Switch user"
+  },
+  "com.amazon.ftv.screensaver": {
+    "art": "landscape",
+    "name": "Fire TV Screensaver",
+    "search": "Screen Saver"
+  },
+  "com.amazon.hedwig": {
+    "art": "channels",
+    "name": "Fire TV Channels",
+    "search": "News by Fire TV Fire TV News Live TV"
+  },
+  "com.amazon.rialto.cordova.webapp.webapp58f7ba22e0b346d9af55652dd3187ba4": {
+    "art": "webapp",
+    "name": "Web App · 58F7",
+    "check": "The ID does not identify the service. Use the name shown on your TV.",
+    "search": "Amazon Rialto Web App"
+  },
+  "com.amazon.rialto.cordova.webapp.webapp855cc15add08457a8a1fe62312eab585": {
+    "art": "foxnews",
+    "name": "Fox News",
+    "search": "Fox News Channel Amazon Web App"
+  },
+  "com.amazon.ssm": {
+    "art": "devtools",
+    "name": "Developer Tools",
+    "search": "Amazon System X-Ray Fire TV Developer Tools Menu"
+  },
+  "com.amazon.tahoe": {
+    "art": "kidsA",
+    "name": "Amazon Kids",
+    "search": "FreeTime Kids+ Kids Plus"
+  },
+  "com.amazon.tv.localgallery": {
+    "art": "usbgallery",
+    "name": "USB Gallery",
+    "search": "Local Gallery Photos and videos"
+  },
+  "com.amazon.venezia": {
+    "art": "appstore",
+    "name": "Amazon Appstore",
+    "search": "App Store Fire TV Store"
+  },
+  "com.amazon.vizzini.ftvcds": {
+    "art": "alexa",
+    "name": "Alexa Voice Service",
+    "search": "Voice Services Alexa Voice"
+  },
+  "com.amcplus.amcfiretv": {
+    "art": "amc",
+    "name": "AMC+",
+    "search": "AMC Plus"
+  },
+  "com.android.documentsui": {
+    "art": "documents",
+    "name": "Files",
+    "search": "Android Documents File Manager"
+  },
+  "com.android.providers.downloads.ui": {
+    "art": "downloads",
+    "name": "Downloads",
+    "search": "Download Manager Android"
+  },
+  "com.apktime.apktime": {
+    "art": "apktime",
+    "name": "APKTime",
+    "search": "APK Time"
+  },
+  "com.app.mlounge": {
+    "art": "hq",
+    "name": "Cinema HQ",
+    "check": "Some versions use a different title. Check the name on the TV.",
+    "search": "Movie Lounge CinemaHQ CHQ"
+  },
+  "com.apple.airplay.amazon.airplay": {
+    "art": "airplay",
+    "name": "AirPlay",
+    "search": "Apple AirPlay Screen Mirroring"
+  },
+  "com.bet.shows": {
+    "art": "bet_alt",
+    "name": "BET",
+    "search": "BET NOW"
+  },
+  "com.bweather.forecast": {
+    "art": "bee",
+    "name": "BeeTV",
+    "check": "This ID is also used for BWeather Forecast. Check which app is on the TV.",
+    "search": "BWeather Forecast Bee TV"
+  },
+  "com.cnn.mobile.fire.tv": {
+    "art": "cnn",
+    "name": "CNN",
+    "search": "CNN News"
+  },
+  "com.cutthecord.cutthecordiptvbox": {
+    "art": "cutcord",
+    "name": "Cut the Cord",
+    "check": "The name comes from the package ID. Check your IPTV app’s name.",
+    "search": "IPTV Box CutTheCord IPTV"
+  },
+  "com.cw.tv.android": {
+    "art": "thecw",
+    "name": "The CW",
+    "search": "CW TV"
+  },
+  "com.discovery.firetv.tlcgo": {
+    "art": "tlc",
+    "name": "TLC GO",
+    "search": "TLC GO"
+  },
+  "com.disney.datg.videoplatforms.android.amazon.kindle.abc": {
+    "art": "abcTV",
+    "name": "ABC",
+    "search": "Watch ABC ABC Digital"
+  },
+  "com.epixnow.firetvapp": {
+    "art": "mgm",
+    "name": "MGM+",
+    "search": "MGM Plus EPIX EPIX NOW"
+  },
+  "com.estrongs.android.pop": {
+    "art": "es",
+    "name": "ES File Explorer",
+    "search": "ES File Manager ES Explorer"
+  },
+  "com.fng.foxnation": {
+    "art": "nation",
+    "name": "FOX Nation",
+    "search": "FoxNation"
+  },
+  "com.fox.foxone": {
+    "art": "one",
+    "name": "FOX One",
+    "search": "FoxOne"
+  },
+  "com.foxsports.videogo": {
+    "art": "fan",
+    "name": "FanDuel Sports Network",
+    "search": "FOX Sports GO Bally Sports Fanduel Sports Network"
+  },
+  "com.fubo.firetv.screen": {
+    "art": "fubo",
+    "name": "Fubo",
+    "search": "FuboTV"
+  },
+  "com.future.HappyKids": {
+    "art": "happy",
+    "name": "HappyKids",
+    "search": "Happy Kids"
+  },
+  "com.future.filmrise": {
+    "art": "filmrise",
+    "name": "FilmRise",
+    "search": "Film Rise"
+  },
+  "com.fxnetworks.fxnow": {
+    "art": "fx",
+    "name": "FXNOW",
+    "search": "FX Now"
+  },
+  "com.handmark.sportcaster": {
+    "art": "cbssports",
+    "name": "CBS Sports",
+    "search": "SportCaster"
+  },
+  "com.instagram.airwave": {
+    "art": "igtv",
+    "name": "Instagram",
+    "search": "Instagram for TV Airwave"
+  },
+  "com.mtvn.vh1android": {
+    "art": "vh1",
+    "name": "VH1",
+    "search": "VH 1"
+  },
+  "com.onemainstream.nbcunivers.android": {
+    "art": "nbc",
+    "name": "NBC",
+    "search": "NBC TV"
+  },
+  "com.own.firetv.owntve": {
+    "art": "watchown",
+    "name": "Watch OWN",
+    "search": "Oprah Winfrey Network"
+  },
+  "com.peacock.peacockfiretv": {
+    "art": "peacock",
+    "name": "Peacock",
+    "search": "Peacock TV"
+  },
+  "com.philo.philo": {
+    "art": "philo",
+    "name": "Philo",
+    "search": "Philo TV"
+  },
+  "com.player.bear": {
+    "art": "bear",
+    "name": "Bear Player",
+    "check": "This ID appears under both Bear Player and Fluid Video Player. Check your version.",
+    "search": "Fluid Video Player Bear Video Player"
+  },
+  "com.starz.starzplay.firetv": {
+    "art": "starz",
+    "name": "STARZ",
+    "search": "Starz Play"
+  },
+  "com.swishly.webtv.fireoshelper": {
+    "art": "webhelper",
+    "name": "Web TV Helper",
+    "check": "This may be a companion service. Check the name before saving.",
+    "search": "Swishly WebTV"
+  },
+  "com.tubitv.ott": {
+    "art": "tubi",
+    "name": "Tubi",
+    "search": "Tubi TV"
+  },
+  "com.turner.tnt.android.networkapp": {
+    "art": "tnt",
+    "name": "TNT",
+    "search": "Watch TNT"
+  },
+  "com.tvhome.launcher": {
+    "art": "tvhome",
+    "name": "TV Home",
+    "check": "If this is your custom launcher, search for Howell Home below. Saving changes only this tile’s appearance.",
+    "search": "TV Home Launcher"
+  },
+  "com.vevo.tv": {
+    "art": "vevoA",
+    "name": "Vevo",
+    "search": "Vevo Music Videos"
+  },
+  "com.viacom.betplus": {
+    "art": "betp",
+    "name": "BET+",
+    "search": "BET Plus"
+  },
+  "com.volleygames.phoenix": {
+    "art": "volley",
+    "name": "Volley Games",
+    "check": "The package identifies Volley but does not specify the game title.",
+    "search": "Phoenix Volley Games"
+  },
+  "com.wetv.firetv": {
+    "art": "wetv",
+    "name": "We TV",
+    "search": "WEtv"
+  },
+  "com.yoku.marumovie": {
+    "art": "cinema",
+    "name": "Cinema HD",
+    "search": "Cinema HD V2 CinemaHD MaruMovie"
+  },
+  "teavideo.tvplayer.videoallformat": {
+    "art": "tplayer",
+    "name": "TPlayer",
+    "search": "Tea Video Player All Format T Player"
+  }
+}

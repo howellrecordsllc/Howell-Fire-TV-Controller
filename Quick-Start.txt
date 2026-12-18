@@ -1,0 +1,144 @@
+HOWELL FIRE TV CONTROLLER    /    WINDOWS 11 x64    /    VERSION 1.0.0
+
+Updating from an earlier build
+
+Close the old controller and run Setup under the same Windows account.
+Keep your ADB tools and saved room settings in place. No uninstall is needed.
+Verify each TV again before using it. The installer is unsigned.
+
+Coming soon
+
+TV text entry, microphone, volume up, volume down and mute are disabled.
+Use your physical remote for sound. The PC arrow keys, Enter and Esc still
+work. Local typing in the app search, theme editor and IP fields works too.
+
+Room names
+
+Open Themes > Room names. TV 1 starts as Bedroom and TV 2 as Living Room.
+Check the IP beside each TV. Tab name is the short label on the room button.
+Display name appears at the top of the selected room's screen in the controller.
+Choose distinct tab names of up to 20 characters and titles of up to 48.
+For example, use Studio as the tab and Howell Records Studio as the title.
+
+Apply changes saves the names and colors on this PC. Cancel or Esc discards
+the preview. Reset names restores both original labels and titles after you
+apply. The Reset button on Colors changes only the theme. Renaming a room
+keeps its address, pairing and shortcuts. The Fire TV launcher is unchanged.
+
+Appearance
+
+Open Themes at the top or choose Appearance and themes under the gear.
+Select Solid, Matte or Gradient, then click a swatch to try it. Use Customize
+to start with that swatch. Custom lets you revisit your saved colors. Pick a
+base or gradient stop, then adjust the color field and hue or enter a hex
+value. Use Accent to change Select and play/pause. Gradients support a middle
+color, reverse order and an angle from 0 to 360 degrees.
+
+Choose Apply changes to save on this PC across both rooms. Cancel, X or Escape
+discards the preview. Reset previews Howell Violet. Choose Apply changes to keep
+it. Appearance works while disconnected and leaves the TV launcher unchanged.
+
+Review suggestions
+
+After updating, verify the IP and identity of the TV you want to control.
+Choose All apps > Review to check the tiles marked with a question mark.
+In Review, clicking a tile opens its editor. Check its name against your TV.
+Choose a different icon or type a new name if needed. Save confirms that tile.
+Choose Done to return to All apps. If no suggestions remain, Review disappears.
+To undo a choice, use All apps > Edit, select the tile, then Reset > Save.
+
+TV Home may be a custom launcher. If you recognize yours, search for Howell
+Home in the icon picker. This changes only the appearance in All apps.
+The separate Howell Home and Fire TV Home buttons keep their existing links.
+
+All apps
+
+Connect to your chosen room and open All apps. Search by name or package ID.
+Hover over a tile to see its package. Click a tile to launch it on that TV.
+Use Down from the search box, arrows to move and Enter to activate a tile.
+
+Choose Edit, then an app. Pick one of 192 icons or choose Upload icon
+for a local PNG, JPEG or WebP up to 4 MB. Change the name as needed.
+Choose Save, then Done. To revert, choose Reset in the editor and Save.
+Editing only affects All apps on this PC. The same package in both rooms
+shares the same appearance. The original package launches in each room.
+
+Apps without artwork show initials. Copy unmatched opens a list of their
+package IDs for that room. Choose Copy list to copy them to the clipboard.
+Check the list before sharing. The editor keeps the list and artwork local.
+
+Set up ADB
+
+In Bedroom > Connect, select Set up ADB. You can also use the upper-right
+gear. Choose a trusted installation, then Test and save. The version check
+runs on this computer only. No PATH change or restart is needed.
+
+If the list is empty, choose Get from Google and download SDK Platform-Tools
+for Windows. Use Choose EXE or ZIP to pick the original Windows ZIP from
+Google. Select Import and test. The ADB files stay inside the app data folder.
+If already extracted, select adb.exe in its platform-tools directory instead.
+The default path %USERPROFILE%\platform-tools\adb.exe works directly.
+The saved path is in adb-location.json next to rooms.json. After switching
+tools, reconnect each room before use.
+
+First test
+
+1. Put both TVs on their launcher with a tile to the right. Note both highlights.
+2. On the Bedroom TV, check Settings > My Fire TV > About > Network. Confirm
+   the current IP. New profiles start with blank addresses.
+3. Make sure this PC is on your home network and ADB Debugging is enabled
+   on the TV. Keep your ADB access on a trusted network. Never forward port 5555.
+4. In the Windows controller choose Bedroom > Connect. Check the IP, approve
+   your PC's prompt on that TV if shown, and compare the displayed model and
+   serial to the TV. If an Android ID is shown instead, verify the approval
+   prompt physically on the intended TV. If unsure, cancel.
+5. Enable the remote. Return the Bedroom TV to your launcher using its remote.
+   Focus the PC controller and tap Right once. Look at both TVs. Only Bedroom
+   should move, exactly one tile. A sent command cannot certify the visual result.
+6. Verify Living Room separately using its current IP when you want to control it.
+
+Using the controller
+
+Arrow keys navigate. Enter selects. Escape goes back. Click any enabled tile.
+Enter selects on the remote by default. After Tab it activates the focused button.
+Media includes rewind, play/pause and fast-forward. Channels includes
+a guide, channel keys and a number pad. Current apps and TV hardware determine
+which requests work. Power toggles device sleep or wake where supported.
+A sleeping TV may need its physical remote. ADB cannot emulate TV infrared.
+
+Connect first. The app requests enabled packages and launchable activities for
+that room. It enables recognized shortcuts only when a matching activity is
+reported. All apps lists the launchable packages the TV returned.
+
+To link Howell Home, open it on the TV with the physical remote. Use the gear
+in the upper right of this app > Link Howell Home > Read current screen.
+Check the component before saving. Repeat for Fire TV Home if needed. To link
+a missing streaming shortcut, choose Link an app tile while that app is open.
+Use its main screen. Some internal screens cannot be launched by other apps.
+
+Troubleshooting
+
+Use the same Windows account that already runs ADB for the project. This
+installer does not include Google Platform Tools. The controller checks your
+Android SDK, PATH and common locations in %USERPROFILE%\Projects\smart-tv,
+including tools\platform-tools, tools and platform-tools. If needed, install
+the official package and add its platform-tools directory to your PATH.
+Restart the controller after adding ADB. Use the full platform-tools directory.
+https://developer.android.com/tools/releases/platform-tools
+
+The WebView2 Evergreen runtime is required. If the window will not open, check
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+Only AFT-series Fire TV models that expose an identity and accept network ADB
+on port 5555 are supported in this release. If the address changes, reconnect
+with the new IP. On mismatch first confirm the correct room, IP and identity.
+Use Forget saved TV identity only to replace or reassign a verified TV. It
+also clears that room's saved home and app links.
+
+Disconnect remote locks the controls. It leaves any shared ADB connection
+alone for other programs. Use the TV settings to revoke debugging access.
+
+The local settings file is under %LOCALAPPDATA%\com.howellfamily.firetvcontroller.
+It stores IPs, identity hashes and linked components. Uninstall from Windows
+Settings > Apps > Installed apps. The installer leaves user preferences in place.
+No launcher changes, new APK, Claude, emulator or screen capture are required.

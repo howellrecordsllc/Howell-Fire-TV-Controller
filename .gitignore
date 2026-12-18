@@ -1,0 +1,15 @@
+/src-tauri/target/
+/src-tauri/gen/
+/node_modules/
+*.exe
+*.dll
+rooms.json
+adb-location.json
+adbkey*
+platform-tools/
+.env*
+*.tmp
+*.pfx
+*.pem
+.DS_Store
+/Howell-Theme-Picker.html
