@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e121e">
+<title>Howell · Browser Remote</title><link rel="icon" href="/mark.png"><link rel="apple-touch-icon" href="/mark.png"><link rel="stylesheet" href="/remote.css"><script src="/remote.js" defer></script></head>
+<body>
+<header><img src="/mark.png" alt="" width="40" height="40"><div><b>Howell</b> Fire TV Controller<small>Browser Remote</small></div><button id="leave" hidden>Unpair</button></header>
+<main>
+<form id="pair"><div class="lead">BROWSER REMOTE</div><h1>Pair with your PC</h1><p>Open Browser Remote in the Howell controller on your PC. Enter the eight digits shown there.</p>
+<label for="pin">Pairing code</label><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" required placeholder="00000000"><button id="join">Pair browser</button>
+<p id="error" role="alert"></p><small>Use trusted home Wi-Fi only. Keep your PC awake and the controller open.</small></form>
+<section id="remote" hidden>
+<div class="controls">
+<div class="room"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/></svg><select id="room" aria-label="Control room"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="line"><span id="status" role="status"></span><button id="retry" hidden>Reconnect</button></div>
+<fieldset id="pad" disabled aria-label="TV controls">
+<div class="dial">
+<button data-key="up" aria-label="Up"></button><button data-key="right" aria-label="Right"></button><button data-key="down" aria-label="Down"></button><button data-key="left" aria-label="Left"></button><button data-key="select">Select</button>
+</div>
+<div class="row">
+<button data-key="back"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10a6 6 0 0 1 6 6v3"/></svg>Back</button>
+<button data-key="home"><svg viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v11h14V9"/></svg>Home</button>
+<button data-key="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</div>
+<div class="row media">
+<button data-key="rewind" aria-label="Rewind"><svg viewBox="0 0 24 24"><path d="M12 5 2 12l10 7zm10 0-10 7 10 7z"/></svg></button>
+<button data-key="play" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M3 4v16l11-8zm12 1h2.4v14H15zm5 0h2.4v14H20z"/></svg></button>
+<button data-key="forward" aria-label="Fast forward"><svg viewBox="0 0 24 24"><path d="m2 5 10 7-10 7zm10 0 10 7-10 7z"/></svg></button>
+</div>
+</fieldset></div>
+<fieldset id="apps" disabled aria-label="Launch an app"><div class="line"><h2>Shortcuts</h2><button id="all">All apps <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div id="quick"></div><button data-key="howell" hidden>Howell Home</button></fieldset>
+</section></main>
+<dialog id="drawer"><div class="line"><h2 id="drawerTitle">All apps</h2><button id="close">Done</button></div><input id="query" type="search" placeholder="Search apps" aria-label="Search apps"><div id="grid"></div></dialog>
+</body></html>

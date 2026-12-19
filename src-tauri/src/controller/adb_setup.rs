@@ -247,10 +247,9 @@ fn persist_path(home: &Path, p: &Path) -> Result<(), String> {
 
 impl Adb {
     pub fn configured(home: &Path) -> Self {
-        Self {
-            path: saved(home).or_else(find_adb),
-            ..Self::default()
-        }
+        let mut adb = Self::default();
+        adb.path = saved(home).or_else(find_adb);
+        adb
     }
 }
 impl Controller<Adb> {
@@ -292,10 +291,8 @@ impl Controller<Adb> {
                 } else {
                     item
                 };
-                let mut next = Adb {
-                    path: Some(path.clone()),
-                    ..Adb::default()
-                };
+                let mut next = Adb::default();
+                next.path = Some(path.clone());
                 let result = next
                     .run(&["version"])
                     .and_then(|out| validated_version(&out))

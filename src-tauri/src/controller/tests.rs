@@ -1,19 +1,23 @@
 use super::*;
 use std::sync::atomic::{AtomicUsize, Ordering};
 static COUNT: AtomicUsize = AtomicUsize::new(0);
-const BED: &str = "192.168.50.20";
-const DEN: &str = "192.168.50.21";
+pub(super) const BED: &str = "192.168.50.20";
+pub(super) const DEN: &str = "192.168.50.21";
 const FIXTURE:&str="package:com.amazon.firetv.youtube\npackage:com.amazon.tv.launcher\npackage:dev.example.howell\nHR_TV\n1 activities found:\n  com.amazon.firetv.youtube/.Launch\nbad.package/.No\nHR_STD\ncom.amazon.firetv.youtube/.Other\nHR_HOME\ncom.amazon.tv.launcher/.Home\nHR_DONE";
 #[derive(Default)]
-struct Fake {
-    args: Vec<Vec<String>>,
-    swap: bool,
-    model_changed: bool,
+pub(super) struct Fake {
+    pub(super) args: Vec<Vec<String>>,
+    pub(super) swap: bool,
+    pub(super) offline: bool,
+    pub(super) model_changed: bool,
     alias: bool,
 }
 impl Transport for Fake {
     fn run(&mut self, args: &[&str]) -> Answer {
         self.args.push(args.iter().map(|v| v.to_string()).collect());
+        if self.offline {
+            return Err(ADB_ERROR.into());
+        }
         if args[0] == "connect" {
             return Ok(format!("connected to {}\n", args[1]));
         }
@@ -45,7 +49,7 @@ impl Transport for Fake {
         Ok("HR_VERIFIED\nHR_SENT\n".to_string())
     }
 }
-fn fresh() -> Controller<Fake> {
+pub(super) fn fresh() -> Controller<Fake> {
     let path = env::temp_dir()
         .join(format!(
             "howell-test-{}-{}",
@@ -55,12 +59,12 @@ fn fresh() -> Controller<Fake> {
         .join("rooms.json");
     Controller::new(path, Fake::default())
 }
-fn pair(c: &mut Controller<Fake>, r: usize, ip: &str) -> Value {
+pub(super) fn pair(c: &mut Controller<Fake>, r: usize, ip: &str) -> Value {
     let s = c.dispatch(r, ip, "inspect", "").unwrap();
     c.dispatch(r, ip, "approve", s["ticket"].as_str().unwrap())
         .unwrap()
 }
-fn clean(c: Controller<Fake>) {
+pub(super) fn clean(c: Controller<Fake>) {
     let _ = fs::remove_dir_all(c.file.parent().unwrap());
 }
 #[test]

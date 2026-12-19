@@ -32,6 +32,26 @@ mod desktop {
         .await
         .map_err(|_| "The remote task stopped. Reopen the controller.".to_string())?
     }
+    use super::controller::browser::Host;
+    #[tauri::command]
+    async fn browser_admin(
+        state: State<'_, Remote>,
+        host: State<'_, Mutex<Host>>,
+        window: tauri::WebviewWindow,
+        op: String,
+        data: serde_json::Value,
+    ) -> Reply {
+        let url = window.url().map_err(|_| "Desktop only.")?;
+        if window.label() != "main"
+            || url.host_str() != Some("tauri.localhost")
+            || !matches!(url.scheme(), "http" | "https")
+        {
+            return Err("Desktop only.".into());
+        }
+        host.lock()
+            .map_err(|_| "Restart the controller.")?
+            .admin(state.inner().clone(), &op, data)
+    }
     pub fn run() {
         tauri::Builder::default()
             .setup(|app| {
@@ -41,9 +61,10 @@ mod desktop {
                     Adb::configured(&home),
                 )));
                 app.manage(state);
+                app.manage(Mutex::new(Host::default()));
                 Ok(())
             })
-            .invoke_handler(tauri::generate_handler![remote])
+            .invoke_handler(tauri::generate_handler![remote, browser_admin])
             .run(tauri::generate_context!())
             .expect("Unable to start Howell Fire TV Controller");
     }

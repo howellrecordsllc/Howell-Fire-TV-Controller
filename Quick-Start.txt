@@ -1,4 +1,6 @@
-HOWELL FIRE TV CONTROLLER    /    WINDOWS 11 x64    /    VERSION 1.0.0
+HOWELL FIRE TV CONTROLLER    /    WINDOWS 11 x64    /    VERSION 1.1.0
+
+Howell Records LLC
 
 Updating from an earlier build
 
@@ -11,6 +13,36 @@ Coming soon
 TV text entry, microphone, volume up, volume down and mute are disabled.
 Use your physical remote for sound. The PC arrow keys, Enter and Esc still
 work. Local typing in the app search, theme editor and IP fields works too.
+
+Browser Remote (optional)
+
+1. Verify and save your TVs in the Windows app first. Keep the controller
+   open and the PC awake. Use a trusted private network. Traffic uses
+   unencrypted HTTP. Anyone with a pairing code on your subnet can control
+   all saved TVs. Never forward this port or expose it to the internet.
+2. Connect the phone to the same network. Open Browser Remote in the top
+   bar (phone icon). Select the PC address on your home network. Choose
+   Enable Browser Remote. If Windows asks, allow private networks only.
+3. Scan the QR with your camera and open in Safari or Chrome. Alternatively
+   enter the full http:// address, including the port, in your browser
+   and enter the 8 digits. Both methods share one invitation. It expires
+   after 2 minutes or one use. Five wrong codes lock manual entry.
+   Select New pairing code on the PC for a new invitation.
+4. Pick a TV by its saved name. Check the name above the circular pad
+   before tapping. Each tab chooses its own TV. Home uses Fire TV Home
+   where linked or the normal Home key. Howell Home appears when linked.
+   Open All apps for a search. App icon edits and themes stay on the PC.
+5. Open Browser Remote on the PC to revoke individual browsers. Turn Off
+   ends all sessions. Closing the Windows app also stops sharing. Each
+   launch starts with sharing off. A command already sent can still finish.
+   Reconnect only after checking the result on the TV.
+
+If the page will not open, check the PC address and port, private firewall
+permission, and that guest Wi-Fi isolation or a VPN is not separating your
+devices. Re-enable sharing if the PC address changes. If the phone changes
+address or stops polling for 30 minutes, pair again. After TV replacement
+or an IP change, verify again on Windows. A busy or offline remote does
+not save taps. Check the target and tap again when ready.
 
 Room names
 
@@ -116,6 +148,20 @@ Check the component before saving. Repeat for Fire TV Home if needed. To link
 a missing streaming shortcut, choose Link an app tile while that app is open.
 Use its main screen. Some internal screens cannot be launched by other apps.
 
+ADB connections in 1.1.0
+
+Connect checks the ADB server on this PC at 127.0.0.1:5037. The controller
+uses a compatible server that is already running, or starts one when needed.
+Closing the controller stops only its own server. Selecting a new copy of
+adb.exe also stops the previous controller-owned server. Reconnect afterward.
+
+If the TV asks for USB debugging, approve only your own PC on the intended
+TV. Always allow is optional. Reconnect and confirm the TV's identity.
+If the local ADB server stops responding, save your work and choose Restart
+in Windows. Shutting down may keep some system state. If the issue returns,
+check other software using local networking or ADB. No TV reset is needed
+for a local server problem. A failed button press is never replayed.
+
 Troubleshooting
 
 Use the same Windows account that already runs ADB for the project. This
@@ -135,7 +181,8 @@ with the new IP. On mismatch first confirm the correct room, IP and identity.
 Use Forget saved TV identity only to replace or reassign a verified TV. It
 also clears that room's saved home and app links.
 
-Disconnect remote locks the controls. It leaves any shared ADB connection
+Disconnect remote locks the desktop controls. Turn Off ends browser access.
+ It leaves any shared ADB connection
 alone for other programs. Use the TV settings to revoke debugging access.
 
 The local settings file is under %LOCALAPPDATA%\com.howellfamily.firetvcontroller.

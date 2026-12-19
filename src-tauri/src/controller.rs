@@ -22,7 +22,9 @@ const NO_LINK: &str = "Disconnected. Verify this TV before using the remote.";
 const SAVE_ERROR: &str = "Unable to save room settings in local app data.";
 const NO_APP: &str =
     "No verified activity for that shortcut. Open it on the TV and link it under the gear.";
+mod adb_server;
 mod adb_setup;
+pub(crate) mod browser;
 const NO_ADB: &str =
     "ADB setup needed. Select an existing adb.exe or import Google's Windows Platform Tools ZIP.";
 
@@ -33,6 +35,13 @@ pub trait Transport {
 pub struct Adb {
     path: Option<PathBuf>,
     candidates: Vec<PathBuf>,
+    server: Option<std::process::Child>,
+    server_ok: bool,
+    client_protocol: Option<u32>,
+    #[cfg(windows)]
+    job: Option<std::os::windows::io::OwnedHandle>,
+    #[cfg(test)]
+    test_port: Option<u16>,
 }
 
 fn find_adb() -> Option<PathBuf> {
@@ -71,58 +80,80 @@ fn find_adb() -> Option<PathBuf> {
 
 impl Transport for Adb {
     fn run(&mut self, args: &[&str]) -> Answer {
-        if self.path.as_ref().is_none_or(|p| !p.is_file()) {
-            self.path = find_adb()
+        let result = self.run_once(args);
+        if result.is_err() {
+            self.server_ok = false;
         }
+        result
+    }
+}
+impl Adb {
+    fn command(&self) -> Result<Command, String> {
         let mut cmd = Command::new(self.path.as_ref().ok_or(NO_ADB)?);
         #[cfg(windows)]
         {
             use std::os::windows::process::CommandExt;
             cmd.creation_flags(0x08000000);
         }
-        let mut child = cmd
-            .args(args)
-            .env_remove("ADB_SERVER_SOCKET")
+        cmd.env_remove("ADB_SERVER_SOCKET")
             .env_remove("ANDROID_SERIAL")
             .env_remove("ANDROID_ADB_SERVER_ADDRESS")
             .env_remove("ANDROID_ADB_SERVER_PORT")
-            .stdin(Stdio::null())
-            .stderr(Stdio::piped())
-            .stdout(Stdio::piped())
-            .spawn()
+            .stdin(Stdio::null());
+        Ok(cmd)
+    }
+    fn run_once(&mut self, args: &[&str]) -> Answer {
+        if self.path.as_ref().is_none_or(|p| !p.is_file()) {
+            self.stop_owned();
+            self.client_protocol = None;
+            self.path = find_adb();
+        }
+        let mut cmd = self.command()?;
+        let version = args == ["version"];
+        if !version {
+            self.ensure_server(args.first() == Some(&"connect"))?;
+        }
+        let mut child = cmd.args(args)
+            .stderr(Stdio::piped()).stdout(Stdio::piped()).spawn()
             .map_err(|err| format!("ADB setup needed. Windows could not start adb.exe ({err}). Keep the Platform Tools files together."))?;
-        fn drain<R: Read + Send + 'static>(r: R) -> thread::JoinHandle<Vec<u8>> {
+        // Do not join a pipe reader forever if a descendant inherited the pipe.
+        fn drain<R: Read + Send + 'static>(r: R) -> std::sync::mpsc::Receiver<Vec<u8>> {
+            let (tx, rx) = std::sync::mpsc::channel();
             thread::spawn(move || {
                 let mut v = Vec::new();
                 let _ = r.take(3_000_000).read_to_end(&mut v);
-                v
-            })
+                let _ = tx.send(v);
+            });
+            rx
         }
         let out = drain(child.stdout.take().unwrap());
         let err = drain(child.stderr.take().unwrap());
-        let start = Instant::now();
-        let t = if args.first() == Some(&"connect") {
-            15
-        } else {
-            10
-        };
+        let deadline = Instant::now()
+            + Duration::from_secs(if args.first() == Some(&"connect") {
+                15
+            } else {
+                10
+            });
         let status = loop {
             match child.try_wait() {
                 Ok(Some(s)) => break s,
-                Ok(None) if start.elapsed() < Duration::from_secs(t) => {
-                    thread::sleep(Duration::from_millis(12))
-                }
+                Ok(None) if Instant::now() < deadline => thread::sleep(Duration::from_millis(12)),
                 _ => {
                     let _ = child.kill();
                     let _ = child.wait();
-                    return Err("Disconnected. ADB timed out. Check the TV and reconnect. No command was retried.".into());
+                    return Err(self.timeout_message(version));
                 }
             }
         };
-        let stdout = String::from_utf8_lossy(&out.join().unwrap_or_default()).into_owned();
-        let stderr = String::from_utf8_lossy(&err.join().unwrap_or_default()).into_owned();
-        if stderr.contains("unauthorized") || stdout.contains("unauthorized") {
-            return Err("Disconnected. Approve your PC’s debugging request on the intended TV, then reconnect.".into());
+        let read = |rx: std::sync::mpsc::Receiver<Vec<u8>>| {
+            rx.recv_timeout(deadline.saturating_duration_since(Instant::now()))
+                .map(|v| String::from_utf8_lossy(&v).into_owned())
+                .map_err(|_| self.timeout_message(version))
+        };
+        let stdout = read(out)?;
+        let stderr = read(err)?;
+        if adb_server::needs_approval(&stderr) || adb_server::needs_approval(&stdout) {
+            return Err(adb_server::APPROVAL.into());
         }
         if !status.success() {
             if args == ["version"]
@@ -296,6 +327,7 @@ fn key_code(k: &str) -> Option<u8> {
         "right" => 22,
         "select" => 23,
         "back" => 4,
+        "browser-home" => 3,
         "menu" => 82,
         "power" => 26,
         "play" => 85,

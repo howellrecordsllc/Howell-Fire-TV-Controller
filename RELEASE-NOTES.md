@@ -1,39 +1,17 @@
-# Howell Fire TV Controller · First public release
+# Howell Fire TV Controller v1.1.0
 
-**Windows 11 x64 · v1.0.0**
+**Browser Remote** lets you control saved Fire TVs from a phone, tablet or computer on the same private network. The Windows app still handles ADB using the v1.0.1 server management logic.
 
-Control a Fire TV from a Windows PC on the same home network. Choose a room, open apps and navigate using a mouse or keyboard. Customize the remote with 24 themes or mix your own colors and gradients.
+1. Close the previous version and run the unsigned Windows 11 x64 installer under the same account. Keep your existing WebView2 and Google Platform-Tools setup.
+2. Verify each TV in Windows. Open **Browser Remote → Enable Browser Remote**. Keep the PC awake and the app running.
+3. Scan the QR or enter the displayed address and eight-digit code. Choose a room above the D-pad. Each browser has its own selection. Navigation, playback, linked homes and searchable apps are available.
 
-## Make it yours
+Sharing starts off. Each invitation lasts two minutes and works once. Five wrong guesses lock manual entry. Revoke browsers individually or use **Turn Off** to end all sessions. Failed taps are never queued. Volume, mute, microphone and TV text entry remain disabled.
 
-Open **Themes → Room names**. Give each room a short tab name and a longer display name. For example, your tab can say **Studio** while your controller screen says **Howell Records Studio**. Choose **Apply changes** to keep the labels on your PC. Pairing, app links, saved colors and the TV launcher stay in place.
+**Use trusted private Wi-Fi only.** Local HTTP is unencrypted. Allow private networks only if Windows prompts. Never forward the port.
 
-## Install
+**Verification** · 24 Rust tests passed. Chromium and WebKit tested the local server with simulated TVs, including QR and manual pairing, routing, disconnection, revocation and shutdown. The installer was cross-compiled and extracted for inspection. Windows installation, real LAN access, iPhone Safari folded and unfolded, Android Chrome and physical TV response still need home testing. See docs/TESTING.md in the source ZIP.
 
-Download `Howell-Fire-TV-Controller-1.0.0-x64-Setup.exe` from the release assets. Close the controller first if you're upgrading. Run Setup under the same Windows account to retain your preferences. The installer is unsigned.
+**Installer SHA-256**
 
-You need Microsoft Edge WebView2 and a compatible Fire TV with network ADB enabled. Under the gear, use **Set up ADB** to select an existing copy or import the official Windows Platform-Tools ZIP from Google. Confirm the TV address and identity before enabling commands.
-
-## Known limitations
-
-- **Coming soon** · TV text entry, microphone, volume up, volume down and mute are disabled. A volume command could cause a crash and delay reconnection in an earlier build. Version 1.0.0 blocks these commands. The root cause remains open.
-- Arrow keys, Enter, Esc and typing in local fields remain available. Use the TV remote for sound.
-- The PC screen displays command status. It does not mirror video. Device support for channel, playback and power buttons varies.
-
-## Make it yours
-
-Open **Themes → Room names**. Give each room a short tab name and a longer display name. For example, your tab can say **Studio** while your controller screen says **Howell Records Studio**. Choose **Apply changes** to keep the labels on your PC. Pairing, app links, saved colors and the TV launcher stay in place.
-
-## Installer SHA-256
-
-```text
-99be46206017310377d13c13a40648dd2edfa86c1cdf3114997b918b86a682de
-```
-
-To compare your copy, open PowerShell in the download folder and run
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Howell-Fire-TV-Controller-1.0.0-x64-Setup.exe'
-```
-
-If you report an issue, include your Fire TV model, Fire OS version and steps to reproduce it. Remove IP addresses, serial numbers, account details and debugging keys from reports.
+`2f421560ebd79f97a52bf025593b3ee69286fa472b6f01af2731bc6d1c45a994`

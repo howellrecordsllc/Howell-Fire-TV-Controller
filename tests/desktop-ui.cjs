@@ -15,6 +15,7 @@ const src=pathToFileURL(path.resolve(__dirname,'../ui/index.html')).href;
     if(name!=='remote')throw new Error('Bad command');
     window.sent.push([room,ip,op,arg]);
     await new Promise(r=>setTimeout(r,25));
+    if(window.failOnce){const msg=window.failOnce;window.failOnce=null;throw msg}
     switch(op){
      case 'startup':return [{ip:'192.168.50.20',bound:false},{ip:'192.168.50.21',bound:false}];
      case 'inspect':return {kind:'Serial',model:'AFTTEST',id:'DemoID',ticket:'123',known:false};
@@ -87,7 +88,26 @@ const src=pathToFileURL(path.resolve(__dirname,'../ui/index.html')).href;
  assert.deepEqual(await last(),[1,'192.168.50.21','key','left']);
  await page.evaluate(()=>window.rejectAction=true);
  await press('ArrowRight');await ready();assert.equal(await page.isDisabled('[data-key=right]'),true);
+ const stuck='Disconnected. The ADB server on this PC is not responding. Windows networking may be stuck: restart the PC (choose Restart, not Shut down), then reconnect.';
+ const approval='Disconnected. On the TV, allow USB debugging for this PC (tick Always allow), then reconnect.';
+ for(const message of [stuck,approval]){
+  await click('#connect');await click('#verified');
+  await page.evaluate(s=>window.failOnce=s,message);
+  await click('#check');await ready();
+  assert.equal(await page.innerText('#issue'),message);
+  assert.equal(await page.isDisabled('[data-key=right]'),true);
+  await click('#cancel');
+ }
+ await connect();
+ await page.evaluate(s=>window.failOnce=s,stuck);
+ const count=(await page.evaluate(()=>window.sent.length));
+ await press('ArrowRight');await ready();
+ assert.equal(await page.innerText('#feedback'),stuck);
+ assert.equal(await page.innerText('#statusText'),'Disconnected');
+ assert.equal(await page.isDisabled('[data-key=right]'),true);
+ assert.equal(await page.evaluate(()=>window.sent.length),count+1);
  assert.deepEqual(errors,[]);
+ console.log('PASS  ADB server and approval messages, disconnected controls and no replay');
  console.log('PASS  mocked desktop handshake, scoped actions, zero IPC for deferred controls, links, power, media, channels and mismatch lock');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

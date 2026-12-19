@@ -273,6 +273,7 @@ const appearance=(()=>{
    if($('apApply').disabled)return;
    const renamed=labelsDraft.some((entry,i)=>entry.name!==rooms[i].name||entry.title!==rooms[i].title);
    useLabels(labelsDraft);
+   if(renamed&&brEnabled)brAdmin('names').catch(()=>note('Reopen Browser Remote to refresh room names.',true));
    if(renamed)note('Room names saved on this PC.');
    saved=copy(draft);
    if(saved.id==='custom'){savedCustom=saved.finish;remembered[saved.finish]=copy(saved)}
